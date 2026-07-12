@@ -1,0 +1,13 @@
+{
+  "total_expense": 145337203.73,
+  "total_expense_wan": 14533.72,
+  "total_visits": 9871,
+  "total_persons": 5000,
+  "avg_reimbursement_rate": 56.03,
+  "anomaly_count": 360,
+  "anomaly_ratio": 7.2,
+  "total_reimbursed": 81432435.25,
+  "total_reimbursed_wan": 8143.24,
+  "total_self_paid": 63904768.48,
+  "total_self_paid_wan": 6390.48
+}

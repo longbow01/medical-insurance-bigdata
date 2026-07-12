@@ -1,0 +1,26 @@
+[
+  {
+    "type": "城镇职工",
+    "count": 2199,
+    "total_expense": 62922304.05,
+    "total_expense_wan": 6292.23,
+    "avg_expense": 28614.05,
+    "avg_reimb_rate": 55.84
+  },
+  {
+    "type": "城乡居民",
+    "count": 2046,
+    "total_expense": 56232385.65,
+    "total_expense_wan": 5623.24,
+    "avg_expense": 27484.06,
+    "avg_reimb_rate": 56.03
+  },
+  {
+    "type": "灵活就业",
+    "count": 755,
+    "total_expense": 26182514.03,
+    "total_expense_wan": 2618.25,
+    "avg_expense": 34678.83,
+    "avg_reimb_rate": 57.22
+  }
+]

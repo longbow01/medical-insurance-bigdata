@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医保大数据可视化平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                fontFamily: { sans:['Inter','sans-serif'], mono:['JetBrains Mono','monospace'] },
+            }}
+        }
+    </script>
+    <style>
+        :root {
+            --bg-0: #06080f; --bg-1: #0b1120; --bg-2: #111827;
+            --border: rgba(56,118,255,0.12); --border-hi: rgba(56,118,255,0.35);
+            --text: #e8ecf4; --text-dim: #8b95a7; --text-mute: #5a6478;
+            --blue: #3876ff; --cyan: #22d3ee; --amber: #fbbf24;
+            --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+        }
+        * { -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+        body {
+            background: var(--bg-0);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56,118,255,0.08), transparent),
+                radial-gradient(ellipse 60% 40% at 90% 100%, rgba(34,211,238,0.04), transparent);
+            font-family: 'Inter', sans-serif; color: var(--text); min-height: 100vh;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(180deg, rgba(17,24,39,0.6) 0%, rgba(11,17,32,0.4) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: border-color .25s, box-shadow .25s;
+        }
+        .card:hover { border-color: var(--border-hi); }
+
+        /* KPI cards */
+        .kpi { position: relative; overflow: hidden; }
+        .kpi::after {
+            content: ''; position: absolute; top:0; left:0; right:0; height:3px;
+            background: var(--accent); opacity: .7; border-radius: 16px 16px 0 0;
+        }
+        .kpi-glow::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 0%, var(--accent), transparent 60%);
+            opacity: .06; pointer-events: none;
+        }
+
+        /* Alert pulse */
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(251,113,133,0.35); }
+            70% { box-shadow: 0 0 0 14px rgba(251,113,133,0); }
+            100% { box-shadow: 0 0 0 0 rgba(251,113,133,0); }
+        }
+        .pulse { animation: pulse-ring 2.5s infinite; }
+
+        /* Scroll animation */
+        @keyframes scrollY { 0%{transform:translateY(0)} 100%{transform:translateY(-50%)} }
+        .scroll-anim { animation: scrollY 25s linear infinite; }
+        .scroll-anim:hover { animation-play-state: paused; }
+
+        /* Slider */
+        input[type=range] { -webkit-appearance: none; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--bg-2), var(--blue)); border-radius: 4px; outline: none; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px;
+            border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 0 0 4px rgba(56,118,255,0.3), 0 2px 8px rgba(0,0,0,0.4); }
+        input[type=range]::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:#fff;
+            cursor:pointer; border:none; box-shadow: 0 0 0 4px rgba(56,118,255,0.3); }
+
+        /* Inputs */
+        input[type=text], input[type=number], select {
+            background: rgba(11,17,32,0.6); border: 1px solid var(--border); color: var(--text);
+            border-radius: 8px; padding: 6px 12px; font-size: 13px; transition: border-color .2s;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--blue); }
+
+        /* Badges */
+        .badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+        .badge-red { background: rgba(251,113,133,0.12); color: #fca5b3; border:1px solid rgba(251,113,133,0.25); }
+        .badge-amber { background: rgba(251,191,36,0.12); color: #fde68a; border:1px solid rgba(251,191,36,0.25); }
+        .badge-green { background: rgba(52,211,153,0.12); color: #6ee7b7; border:1px solid rgba(52,211,153,0.25); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width:5px; height:5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(56,118,255,0.2); border-radius: 5px; }
+
+        /* Grid background */
+        .grid-bg {
+            background-image: linear-gradient(rgba(56,118,255,0.025) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(56,118,255,0.025) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .nav-link { transition: color .2s; }
+        .nav-link:hover { color: var(--blue); }
+
+        .status-dot { width:7px; height:7px; border-radius:50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); animation: blink 2s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+        /* Loading skeleton */
+        @keyframes shimmer { 0%{background-position:-200px 0} 100%{background-position:calc(200px + 100%) 0} }
+        .skeleton {
+            background: linear-gradient(90deg, rgba(56,118,255,0.04) 25%, rgba(56,118,255,0.1) 50%, rgba(56,118,255,0.04) 75%);
+            background-size: 200px 100%;
+            animation: shimmer 1.5s ease-in-out infinite;
+            border-radius: 8px;
+        }
+        .skeleton-chart { width:100%; height:280px; }
+
+        /* Error toast */
+        #toast {
+            position: fixed; bottom: 24px; right: 24px; z-index: 999;
+            padding: 12px 20px; border-radius: 12px; font-size: 13px;
+            background: rgba(251,113,133,0.15); color: #fca5b3;
+            border: 1px solid rgba(251,113,133,0.3);
+            backdrop-filter: blur(12px);
+            transform: translateY(20px); opacity: 0;
+            transition: transform .3s, opacity .3s;
+            pointer-events: none; max-width: 360px;
+        }
+        #toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pulse, .scroll-anim, .status-dot { animation: none !important; }
+            * { transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body class="grid-bg">
+
+<!-- Header -->
+<header class="sticky top-0 z-50" style="background:rgba(6,8,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)">
+    <div class="max-w-[1920px] mx-auto px-6 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--blue),var(--cyan))">
+                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+            <div>
+                <h1 class="text-[15px] font-bold tracking-tight">医保大数据可视化平台</h1>
+                <p class="text-[10px] mono" style="color:var(--text-mute)">MEDICAL INSURANCE BIG DATA · COCKPIT</p>
+            </div>
+        </div>
+        <nav class="flex items-center gap-5 text-sm">
+            <a href="/" class="font-medium" style="color:var(--blue)">驾驶舱 <span class="text-[10px] mono" style="color:var(--text-mute)">Cockpit</span></a>
+            <a href="/admin" class="nav-link" style="color:var(--text-dim)">后台管理 <span class="text-[10px] mono" style="color:var(--text-mute)">Admin</span></a>
+            <div class="flex items-center gap-2 ml-2">
+                <span class="status-dot"></span>
+                <span class="mono text-xs" style="color:var(--text-mute)">ONLINE</span>
+            </div>
+            <span class="mono text-xs" style="color:var(--text-mute)" id="clock"></span>
+        </nav>
+    </div>
+</header>
+
+<main class="max-w-[1920px] mx-auto px-5 py-4 space-y-4">
+
+<!-- ===================== KPI ===================== -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card kpi kpi-glow p-5" style="--accent:linear-gradient(90deg,var(--blue),var(--cyan))">
+        <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-medium whitespace-nowrap" style="color:var(--text-dim)">总费用 <span class="mono text-[10px]" style="color:var(--text-mute)">Total Expense</span></p>
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:rgba(56,118,255,0.1)">
+                <svg class="w-5 h-5" style="color:var(--blue)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+        </div>
+        <p class="text-[28px] font-bold mono" style="color:var(--blue)" id="kpi-expense">--</p>
+        <div class="flex gap-4 mt-2 text-[11px] mono" style="color:var(--text-mute)">
+            <span>报销 Reimb: <span style="color:var(--emerald)" id="kpi-reimbursed">--</span></span>
+            <span>自付 Self-pay: <span style="color:var(--amber)" id="kpi-selfpaid">--</span></span>
+        </div>
+    </div>
+    <div class="card kpi kpi-glow p-5" style="--accent:linear-gradient(90deg,var(--cyan),var(--emerald))">
+        <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-medium whitespace-nowrap" style="color:var(--text-dim)">总就诊量 <span class="mono text-[10px]" style="color:var(--text-mute)">Total Visits</span></p>
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:rgba(34,211,238,0.1)">
+                <svg class="w-5 h-5" style="color:var(--cyan)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            </div>
+        </div>
+        <p class="text-[28px] font-bold mono" style="color:var(--cyan)" id="kpi-visits">--</p>
+        <p class="text-[11px] mt-2 mono" style="color:var(--text-mute)">参保人数 Insured: <span id="kpi-persons" style="color:var(--text-dim)">--</span> · <span id="kpi-anomaly-ratio" style="color:var(--text-dim)">--</span></p>
+    </div>
+    <div class="card kpi kpi-glow p-5 pulse" style="--accent:linear-gradient(90deg,var(--rose),var(--amber))">
+        <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-medium whitespace-nowrap" style="color:var(--text-dim)">异常预警 <span class="mono text-[10px]" style="color:var(--text-mute)">Anomaly</span></p>
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:rgba(251,113,133,0.1)">
+                <svg class="w-5 h-5" style="color:var(--rose)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+        </div>
+        <p class="text-[28px] font-bold mono" style="color:var(--rose)" id="kpi-anomaly">--</p>
+        <p class="text-[11px] mt-2 mono" style="color:var(--text-mute)">高风险患者 High-risk patients</p>
+    </div>
+    <div class="card kpi kpi-glow p-5" style="--accent:linear-gradient(90deg,var(--amber),var(--violet))">
+        <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-medium whitespace-nowrap" style="color:var(--text-dim)">报销率 <span class="mono text-[10px]" style="color:var(--text-mute)">Reimb. Rate</span></p>
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:rgba(251,191,36,0.1)">
+                <svg class="w-5 h-5" style="color:var(--amber)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21l-7-4-7 4V5a2 2 0 012-2h10a2 2 0 012 2v16z"/></svg>
+            </div>
+        </div>
+        <p class="text-[28px] font-bold mono" style="color:var(--amber)" id="kpi-reimb">--</p>
+        <div class="mt-2">
+            <div style="height:6px;border-radius:3px;overflow:hidden;background:rgba(11,17,32,0.6)">
+                <div id="kpi-reimb-bar" style="height:100%;width:56%;background:linear-gradient(90deg,var(--amber),var(--emerald));border-radius:3px;transition:width .5s"></div>
+            </div>
+            <p class="text-[11px] mt-1 mono" style="color:var(--text-mute)">基金支出 Fund: <span style="color:var(--emerald)" id="kpi-reimb-amt">--</span> / 自付 Self-pay: <span style="color:var(--amber)" id="kpi-self-amt">--</span></p>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== Row 1: Map + Sankey ===================== -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+    <div class="card p-5 lg:col-span-3">
+        <div class="flex items-center justify-between mb-3">
+            <div>
+                <h3 class="text-sm font-semibold">① 医保基金驾驶舱 <span class="mono text-[10px]" style="color:var(--text-mute)">Fund Cockpit</span></h3>
+                <p class="text-[11px]" style="color:var(--text-mute)">河南省15地市医保基金支出分布 · 颜色越亮表示该地区总费用越高 · 悬停查看参保人数和报销率</p>
+            </div>
+            <span class="badge badge-green mono">GEO MAP</span>
+        </div>
+        <div id="chart-map" style="width:100%;height:380px"></div>
+    </div>
+    <div class="card p-5 lg:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+            <div>
+                <h3 class="text-sm font-semibold">② 参保人群画像 <span class="mono text-[10px]" style="color:var(--text-mute)">Population Profile</span></h3>
+                <p class="text-[11px]" style="color:var(--text-mute)">地区→险种→风险等级 三层流向流 · 流线宽度代表该路径人数</p>
+            </div>
+            <span class="badge badge-amber mono">SANKEY</span>
+        </div>
+        <div id="chart-sankey" style="width:100%;height:380px"></div>
+    </div>
+</section>
+
+<!-- ===================== Row 2: Trend + Insurance + Pie ===================== -->
+<section class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+    <div class="card p-5 lg:col-span-2">
+        <div class="flex items-center justify-between mb-3">
+            <div><h3 class="text-sm font-semibold">月度费用趋势 <span class="mono text-[10px]" style="color:var(--text-mute)">Monthly Trend</span></h3><p class="text-[11px]" style="color:var(--text-mute)">2023年12个月总费用/报销额/自付额三条趋势线 · 蓝色面积=总费用, 绿色=报销, 琥珀=自付</p></div>
+        </div>
+        <div id="chart-monthly" style="width:100%;height:260px"></div>
+    </div>
+    <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+            <div><h3 class="text-sm font-semibold">参保类型 <span class="mono text-[10px]" style="color:var(--text-mute)">Insurance Type</span></h3><p class="text-[11px]" style="color:var(--text-mute)">城镇职工/城乡居民/灵活就业 三类险种总费用对比 · 单位:万元</p></div>
+        </div>
+        <div id="chart-insurance" style="width:100%;height:260px"></div>
+    </div>
+    <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+            <div><h3 class="text-sm font-semibold">费用结构 <span class="mono text-[10px]" style="color:var(--text-mute)">Expense Structure</span></h3><p class="text-[11px]" style="color:var(--text-mute)">5类费用占比:手术费用(82.6%)、床位护理、诊疗操作、检验检查、药品</p></div>
+        </div>
+        <div id="chart-pie" style="width:100%;height:260px"></div>
+    </div>
+</section>
+
+<!-- ===================== Row 3: Heatmap + Waterfall ===================== -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+            <div><h3 class="text-sm font-semibold">医院 × 科室 热力图 <span class="mono text-[10px]" style="color:var(--text-mute)">Hospital × Dept Heatmap</span></h3><p class="text-[11px]" style="color:var(--text-mute)">5家医院×6个科室的次均费用交叉对比 · 颜色越亮费用越高</p></div>
+        </div>
+        <div id="chart-heatmap" style="width:100%;height:280px"></div>
+    </div>
+    <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+            <div><h3 class="text-sm font-semibold">③ 费用瀑布图 <span class="mono text-[10px]" style="color:var(--text-mute)">Expense Waterfall</span></h3><p class="text-[11px]" style="color:var(--text-mute)">总费用→逐项扣减(手术/床位/诊疗/检验/药品)→余额 · 展示费用分解过程</p></div>
+        </div>
+        <div id="chart-waterfall" style="width:100%;height:280px"></div>
+    </div>
+</section>
+
+<!-- ===================== Row 4: Anomaly TopN + Policy Sandbox ===================== -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(251,113,133,0.1)">
+                    <svg class="w-4 h-4" style="color:var(--rose)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div><h3 class="text-sm font-semibold">④ 异常轨迹 TopN <span class="mono text-[10px]" style="color:var(--text-mute)">Anomaly TopN</span></h3><p class="text-[11px]" style="color:var(--text-mute)">Transformer检测的异常就诊轨迹患者(短时跨院同诊断) · 自动滚动,鼠标悬停暂停</p></div>
+            </div>
+            <span class="badge badge-red mono" id="anomaly-badge">--</span>
+        </div>
+        <div class="h-[280px] overflow-hidden relative">
+            <div id="anomaly-scroll" class="scroll-anim space-y-1.5"></div>
+        </div>
+    </div>
+    <div class="card p-5">
+        <div class="flex items-center justify-between mb-3">
+            <div><h3 class="text-sm font-semibold">⑤ 政策沙盘模拟器 <span class="mono text-[10px]" style="color:var(--text-mute)">Policy Sandbox</span></h3><p class="text-[11px]" style="color:var(--text-mute)">拖动滑块模拟报销比例变化→实时计算基金支出变化和受益人群比例</p></div>
+            <span class="badge badge-green mono">INTERACTIVE</span>
+        </div>
+        <div class="grid grid-cols-5 gap-4">
+            <div class="col-span-2 space-y-3">
+                <div>
+                    <div class="flex justify-between text-xs mb-2">
+                        <span style="color:var(--text-dim)">报销比例调整 <span class="mono text-[10px]" style="color:var(--text-mute)">Reimb Rate</span></span>
+                        <span class="mono font-bold" style="color:var(--blue)" id="reimb-val">+0%</span>
+                    </div>
+                    <input type="range" min="-10" max="15" value="0" step="1" id="reimb-slider">
+                    <div class="flex justify-between text-[10px] mono mt-1" style="color:var(--text-mute)"><span>-10%</span><span>0</span><span>+15%</span></div>
+                </div>
+                <div class="rounded-xl p-3" style="background:rgba(11,17,32,0.5);border:1px solid var(--border)">
+                    <p class="text-[10px] mono mb-1" style="color:var(--text-mute)">基金支出变化 FUND CHANGE</p>
+                    <p class="text-xl font-bold mono" style="color:var(--amber)" id="sb-fund">¥0</p>
+                    <p class="text-[10px] mono" style="color:var(--text-mute)" id="sb-fund-pct">0.0%</p>
+                </div>
+                <div class="rounded-xl p-3" style="background:rgba(11,17,32,0.5);border:1px solid var(--border)">
+                    <p class="text-[10px] mono mb-1" style="color:var(--text-mute)">受益人群比例 BENEFITED</p>
+                    <p class="text-xl font-bold mono" style="color:var(--emerald)" id="sb-benefit">0%</p>
+                </div>
+            </div>
+            <div class="col-span-3"><div id="chart-sandbox" style="width:100%;height:280px"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== Row 5: Causal ===================== -->
+<section class="card p-5">
+    <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(167,139,250,0.1)">
+                <svg class="w-4 h-4" style="color:var(--violet)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div><h3 class="text-sm font-semibold">⑥ 因果效应看板 <span class="mono text-[10px]" style="color:var(--text-mute)">Causal Effect Dashboard</span></h3><p class="text-[11px]" style="color:var(--text-mute)">剔除年龄/地区/性别等混杂因子后,险种(城镇职工vs城乡居民)对医疗负担的真实因果效应</p></div>
+        </div>
+        <span class="badge badge-amber mono" style="background:rgba(167,139,250,0.12);color:#c4b5fd;border-color:rgba(167,139,250,0.25)">CAUSAL</span>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div>
+            <p class="text-[11px] font-medium mb-1">PSM ATE · 倾向性评分匹配 <span class="mono text-[10px]" style="color:var(--text-mute)">Propensity Score Matching</span></p>
+            <p class="text-[10px] mb-2" style="color:var(--text-mute)">1:1最近邻匹配后比较城镇职工vs城乡居民的自付比和费用差异(ATE=平均处理效应)</p>
+            <div id="chart-psm" style="width:100%;height:220px"></div>
+        </div>
+        <div>
+            <p class="text-[11px] font-medium mb-1">Double ML ATE + 95% CI · 双重机器学习 <span class="mono text-[10px]" style="color:var(--text-mute)">Double/Debiased ML</span></p>
+            <p class="text-[10px] mb-2" style="color:var(--text-mute)">用GBDT估计混杂因子残差,消除选择偏差后估计因果效应和置信区间</p>
+            <div id="chart-dml" style="width:100%;height:220px"></div>
+        </div>
+        <div>
+            <p class="text-[11px] font-medium mb-1">PSM 平衡度 · 混杂因子标准化差异 <span class="mono text-[10px]" style="color:var(--text-mute)">Covariate Balance</span></p>
+            <p class="text-[10px] mb-2" style="color:var(--text-mute)">匹配前后5个混杂因子的SMD变化 · |SMD|&lt;0.1(虚线)表示平衡</p>
+            <div id="chart-psm-balance" style="width:100%;height:220px"></div>
+        </div>
+    </div>
+    <div class="mt-4 rounded-xl p-4" style="background:rgba(11,17,32,0.5);border:1px solid var(--border)" id="causal-conclusion"></div>
+</section>
+
+<!-- ===================== Row 6: Model Analysis (ECharts) ===================== -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="card p-5">
+        <h3 class="text-sm font-semibold mb-1">费用回归模型 · 特征重要性 <span class="mono text-[10px]" style="color:var(--text-mute)">Expense Regressor FI</span></h3>
+        <p class="text-[10px] mb-3" style="color:var(--text-mute)">XGBoost回归器(R²=0.95)预测次均费用时各特征贡献度 · 自付额和报销额是主要预测因子</p>
+        <div id="chart-fi-expense" style="width:100%;height:280px"></div>
+    </div>
+    <div class="card p-5">
+        <h3 class="text-sm font-semibold mb-1">高费用风险分类 · 特征重要性 <span class="mono text-[10px]" style="color:var(--text-mute)">High-Cost Classifier FI</span></h3>
+        <p class="text-[10px] mb-3" style="color:var(--text-mute)">XGBoost分类器(AUC=0.999)识别Top10%高费用人群时各特征贡献度</p>
+        <div id="chart-fi-risk" style="width:100%;height:280px"></div>
+    </div>
+    <div class="card p-5">
+        <h3 class="text-sm font-semibold mb-1">就诊类型分类 · 特征重要性 <span class="mono text-[10px]" style="color:var(--text-mute)">Visit Type Classifier FI</span></h3>
+        <p class="text-[10px] mb-3" style="color:var(--text-mute)">XGBoost分类器(Acc=100%)预测门诊/住院/急诊时各特征贡献度</p>
+        <div id="chart-fi-visit" style="width:100%;height:280px"></div>
+    </div>
+    <div class="card p-5">
+        <h3 class="text-sm font-semibold mb-1">Transformer 训练曲线 <span class="mono text-[10px]" style="color:var(--text-mute)">Training Curve</span></h3>
+        <p class="text-[10px] mb-3" style="color:var(--text-mute)">就诊轨迹Transformer Encoder的Loss下降(红)和准确率变化(青) · 30轮训练</p>
+        <div id="chart-training" style="width:100%;height:280px"></div>
+    </div>
+</section>
+
+<footer class="text-center py-5 text-[11px] mono" style="color:var(--text-mute)">
+    医保大数据可视化平台 v3.1 · Medical Insurance Big Data Platform · Hadoop · Spark · Hive · MySQL · XGBoost · Transformer · Double ML
+</footer>
+</main>
+
+<div id="toast"></div>
+
+<script>
+let charts = {};
+const C = {
+    blue:'#3876ff', cyan:'#22d3ee', amber:'#fbbf24', emerald:'#34d399', rose:'#fb7185', violet:'#a78bfa',
+    text:'#8b95a7', textHi:'#e8ecf4', border:'#1e293b', grid:'rgba(30,41,59,0.4)'
+};
+const baseTooltip = { backgroundColor:'rgba(6,8,15,0.95)', borderColor:C.border, textStyle:{color:C.textHi,fontSize:12}, extraCssText:'border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.4)' };
+const baseAxis = { axisLine:{lineStyle:{color:C.border}}, axisLabel:{color:C.text,fontSize:10}, splitLine:{lineStyle:{color:C.grid}} };
+
+async function fetchJSON(u, retries=1){
+    for(let i=0;i<=retries;i++){
+        try{
+            const r=await fetch(u);
+            if(!r.ok) throw new Error(`HTTP ${r.status}`);
+            return await r.json();
+        }catch(e){
+            if(i===retries){ showToast(`数据加载失败: ${u} — ${e.message}`); throw e; }
+            await new Promise(r=>setTimeout(r,1000));
+        }
+    }
+}
+function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),5000);
+}
+function initChart(id, h){
+    const el=document.getElementById(id);
+    if(!el) return null;
+    el.innerHTML='<div class="skeleton skeleton-chart"></div>';
+    const chart=echarts.init(el);
+    return chart;
+}
+
+// Clock
+function tick(){ const d=new Date(); document.getElementById('clock').textContent=d.toLocaleString('zh-CN',{hour12:false}); }
+setInterval(tick,1000); tick();
+
+// KPI
+(async()=>{
+    try{
+        const d=await fetchJSON('/api/kpi');
+        document.getElementById('kpi-expense').textContent='¥'+(d.total_expense_wan||0).toLocaleString('zh-CN',{maximumFractionDigits:1})+'万';
+        document.getElementById('kpi-visits').textContent=(d.total_visits||0).toLocaleString();
+        document.getElementById('kpi-anomaly').textContent=d.anomaly_count||0;
+        document.getElementById('kpi-reimb').textContent=(d.avg_reimbursement_rate||0).toFixed(1)+'%';
+        document.getElementById('kpi-persons').textContent=(d.total_persons||0).toLocaleString()+'人';
+        document.getElementById('kpi-anomaly-ratio').textContent='占比 '+(d.anomaly_ratio||0)+'%';
+        document.getElementById('kpi-reimbursed').textContent='¥'+(d.total_reimbursed_wan||0).toFixed(0)+'万';
+        document.getElementById('kpi-selfpaid').textContent='¥'+(d.total_self_paid_wan||0).toFixed(0)+'万';
+        document.getElementById('kpi-reimb-bar').style.width=(d.avg_reimbursement_rate||0)+'%';
+        document.getElementById('kpi-reimb-amt').textContent='¥'+(d.total_reimbursed_wan||0).toFixed(0)+'万';
+        document.getElementById('kpi-self-amt').textContent='¥'+(d.total_self_paid_wan||0).toFixed(0)+'万';
+    }catch(e){}
+})();
+
+// ① Map (Henan)
+(async()=>{
+    try{
+        const geoRes = await fetch('/data/henan.json');
+        if(!geoRes.ok) throw new Error('Henan GeoJSON加载失败');
+        const geoJson = await geoRes.json();
+        echarts.registerMap('henan', geoJson);
+        const data = await fetchJSON('/api/region_summary');
+        const chart = initChart('chart-map');
+        charts.map = chart;
+        const maxVal = Math.max(...data.map(d=>d.value));
+        chart.setOption({
+            tooltip: { ...baseTooltip, trigger:'item', formatter: p => {
+                const d = p.data || {};
+                return `<b>${p.name}</b><br/>费用: ¥${(p.value||0)}万<br/>参保: ${d.insured_count||0}人<br/>报销率: ${d.avg_reimb_rate||0}%`;
+            }},
+            visualMap: { min:0, max:maxVal, left:15, bottom:15, textStyle:{color:C.text,fontSize:9}, itemHeight:80,
+                inRange:{color:['#0b1120','#1e3a5f','#3876ff','#22d3ee','#fbbf24']}, calculable:true },
+            series: [{
+                type:'map', map:'henan', roam:true,
+                itemStyle:{ areaColor:'#0b1120', borderColor:'rgba(56,118,255,0.3)', borderWidth:1 },
+                emphasis:{ itemStyle:{ areaColor:'#3876ff', borderColor:C.cyan, borderWidth:1.5 }, label:{color:'#fff'} },
+                label:{ show:true, color:C.text, fontSize:9, formatter:p=>p.name.replace('市','') },
+                data: data.map(d=>({ name:d.name, value:d.value, ...d }))
+            }]
+        });
+    }catch(e){
+        document.getElementById('chart-map').innerHTML='<div style="color:var(--rose);padding:40px;text-align:center;font-size:13px">地图数据加载失败，请刷新重试</div>';
+    }
+})();
+
+// Helper: safe chart load with error handling
+async function loadEChart(id, fetcher, setupFn){
+    const el = document.getElementById(id);
+    if(!el) return;
+    try{
+        const data = await fetcher();
+        const chart = echarts.init(el);
+        charts[id] = chart;
+        setupFn(chart, data);
+    }catch(e){
+        el.innerHTML = '<div style="color:var(--rose);padding:30px;text-align:center;font-size:12px">📊 图表加载失败，请刷新</div>';
+    }
+}
+
+// ② Sankey
+loadEChart('chart-sankey', ()=>fetchJSON('/api/sankey'), (chart, data)=>{
+    chart.setOption({
+        tooltip:{...baseTooltip,trigger:'item',formatter:'{b}: {c}人'},
+        series:[{
+            type:'sankey', data:data.nodes, links:data.links,
+            lineStyle:{color:'gradient',opacity:0.25,curveness:0.5},
+            itemStyle:{borderWidth:0},
+            label:{color:C.text,fontSize:10},
+            emphasis:{focus:'adjacency',lineStyle:{opacity:0.5}},
+            color:[C.blue,C.cyan,C.violet,C.amber,C.emerald,C.rose]
+        }]
+    });
+});
+
+// Monthly
+loadEChart('chart-monthly', ()=>fetchJSON('/api/monthly_trend'), (chart, data)=>{
+    chart.setOption({
+        tooltip:{...baseTooltip,trigger:'axis'},
+        legend:{data:['总费用','报销额','自付额'],textStyle:{color:C.text,fontSize:10},top:0,itemWidth:12,itemHeight:3},
+        grid:{left:40,right:15,top:28,bottom:25},
+        xAxis:{type:'category',data:data.map(d=>d.month),...baseAxis},
+        yAxis:{type:'value',name:'万',nameTextStyle:{color:C.text,fontSize:9},...baseAxis},
+        series:[
+            {name:'总费用',type:'line',smooth:true,data:data.map(d=>d.total_expense_wan),
+             lineStyle:{width:2.5,color:C.blue},itemStyle:{color:C.blue},symbol:'circle',symbolSize:5,
+             areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(56,118,255,0.25)'},{offset:1,color:'rgba(56,118,255,0)'}])}},
+            {name:'报销额',type:'line',smooth:true,data:data.map(d=>Math.round(d.total_reimbursed/10000)),
+             lineStyle:{width:1.5,color:C.emerald},itemStyle:{color:C.emerald},symbol:'none'},
+            {name:'自付额',type:'line',smooth:true,data:data.map(d=>Math.round(d.total_self_paid/10000)),
+             lineStyle:{width:1.5,color:C.amber},itemStyle:{color:C.amber},symbol:'none'}
+        ]
+    });
+});
+
+// Insurance
+loadEChart('chart-insurance', ()=>fetchJSON('/api/insurance_type'), (chart, data)=>{
+    const colors=[C.blue,C.cyan,C.violet];
+    chart.setOption({
+        tooltip:{...baseTooltip,trigger:'axis',axisPointer:{type:'shadow'}},
+        grid:{left:90,right:45,top:10,bottom:22},
+        xAxis:{type:'value',...baseAxis},
+        yAxis:{type:'category',data:data.map(d=>d.type),...baseAxis,axisLabel:{color:C.textHi,fontSize:11}},
+        series:[{type:'bar',data:data.map((d,i)=>({value:d.total_expense_wan,itemStyle:{color:colors[i%3],borderRadius:[0,6,6,0]}})),barWidth:'45%',
+            label:{show:true,position:'right',color:C.text,fontSize:10,formatter:'{c}万'}}]
+    });
+});
+
+// Pie
+loadEChart('chart-pie', ()=>fetchJSON('/api/expense_pie'), (chart, data)=>{
+    chart.setOption({
+        tooltip:{...baseTooltip,trigger:'item',formatter:'{b}<br/>¥{c} ({d}%)'},
+        series:[{type:'pie',radius:['40%','68%'],center:['50%','55%'],
+            data:data.map(d=>({name:d.name,value:d.value,itemStyle:{color:d.color}})),
+            label:{color:C.text,fontSize:9,formatter:'{b}\n{d}%'},
+            labelLine:{lineStyle:{color:'#475569'}},
+            emphasis:{scaleSize:6,itemStyle:{shadowBlur:12,shadowColor:'rgba(0,0,0,0.4)'}},
+            itemStyle:{borderColor:'#06080f',borderWidth:2}}]
+    });
+});
+
+// Heatmap
+loadEChart('chart-heatmap', ()=>fetchJSON('/api/heatmap'), (chart, data)=>{
+    const hs=data.hospitals||[],ds=data.departments||[],hd=[]; let mx=0;
+    (data.data||[]).forEach(d=>{const hi=hs.indexOf(d.hospital),di=ds.indexOf(d.department);if(hi>=0&&di>=0){hd.push([di,hi,d.avg_expense||0]);if(d.avg_expense>mx)mx=d.avg_expense}});
+    chart.setOption({
+        tooltip:{...baseTooltip,position:'top',formatter:p=>`${hs[p.value[1]]}<br/>${ds[p.value[0]]}<br/>¥${p.value[2].toLocaleString()}`},
+        grid:{left:105,right:35,top:8,bottom:45},
+        xAxis:{type:'category',data:ds,...baseAxis,axisLabel:{color:C.text,fontSize:9,rotate:0,interval:0}},
+        yAxis:{type:'category',data:hs,...baseAxis,axisLabel:{color:C.textHi,fontSize:10}},
+        visualMap:{min:0,max:mx,calculable:true,orient:'vertical',right:0,top:'center',itemHeight:90,textStyle:{color:C.text,fontSize:9},
+            inRange:{color:['#0b1120','#1e3a5f','#3876ff','#22d3ee','#fbbf24']}},
+        series:[{type:'heatmap',data:hd,itemStyle:{borderRadius:4,borderColor:'#06080f',borderWidth:2},
+            emphasis:{itemStyle:{shadowBlur:8,shadowColor:'rgba(56,118,255,0.5)'}}}]
+    });
+});
+
+// ③ Waterfall
+loadEChart('chart-waterfall', ()=>fetchJSON('/api/waterfall'), (chart, data)=>{
+    let cum=0;
+    const items=data.map(d=>{if(d.type==='total'){cum=d.value;return{...d,base:0,incr:d.value}}if(d.type==='remaining'){return{...d,base:0,incr:d.value}}cum-=d.value;return{...d,base:cum,incr:d.value}});
+    chart.setOption({
+        tooltip:{...baseTooltip,trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>ps.filter(p=>p.seriesName==='value').map(p=>`${p.name}: ¥${p.value}万`).join('<br/>')},
+        grid:{left:35,right:12,top:10,bottom:35},
+        xAxis:{type:'category',data:items.map(d=>d.name),...baseAxis,axisLabel:{color:C.text,fontSize:9,rotate:0,interval:0}},
+        yAxis:{type:'value',name:'万',nameTextStyle:{color:C.text,fontSize:9},...baseAxis},
+        series:[
+            {name:'base',type:'bar',stack:'wf',itemStyle:{color:'transparent'},data:items.map(d=>d.base),silent:true},
+            {name:'value',type:'bar',stack:'wf',barWidth:'35%',
+                data:items.map(d=>({value:d.incr,itemStyle:{color:d.color||C.blue,borderRadius:d.type==='total'||d.type==='remaining'?[6,6,0,0]:[0,0,6,6]}})),
+                label:{show:true,position:'top',color:C.text,fontSize:9,formatter:p=>p.value>0?'¥'+p.value:''}}
+        ]
+    });
+});
+
+// ④ Anomaly TopN
+(async()=>{
+    try{
+        const data = await fetchJSON('/api/anomaly_topn');
+        const el = document.getElementById('anomaly-scroll');
+        const badge = document.getElementById('anomaly-badge');
+        if(!el) return;
+        badge.textContent = data.length+'人';
+        // Limit to 50 items for performance, then duplicate for scroll effect
+        const items = data.slice(0, 50);
+        const html = items.map(r=>{
+            const hi = r.anomaly_score > 0.8;
+            const cls = hi ? 'badge-red' : 'badge-amber';
+            const pct = (r.anomaly_score*100).toFixed(0);
+            return `<div class="flex items-center justify-between rounded-lg px-3 py-2" style="background:rgba(11,17,32,0.4);border-left:3px solid ${hi?C.rose:C.amber}">
+                <span class="text-xs mono" style="color:${C.blue}">${r.person_id}</span>
+                <span class="badge ${cls} mono">${pct}%</span>
+            </div>`;
+        }).join('');
+        el.innerHTML = html + html;
+    }catch(e){
+        document.getElementById('anomaly-scroll').innerHTML = '<div style="color:var(--text-mute);padding:20px;text-align:center">异常数据加载失败</div>';
+    }
+})();
+
+// ⑤ Sandbox
+let sbChart;
+(async()=>{
+    try{
+        sbChart = echarts.init(document.getElementById('chart-sandbox'));
+        const scenarios = await fetchJSON('/api/sandbox');
+        sbChart.setOption({
+            tooltip:{...baseTooltip,trigger:'axis'},
+            legend:{data:['基金变化(万)','受益率(%)'],textStyle:{color:C.text,fontSize:9},top:0,itemWidth:10,itemHeight:3},
+            grid:{left:35,right:10,top:28,bottom:20},
+            xAxis:{type:'category',data:scenarios.map(s=>s.name),...baseAxis,axisLabel:{color:C.text,fontSize:8,rotate:0,interval:0}},
+            yAxis:{type:'value',...baseAxis},
+            series:[
+                {name:'基金变化(万)',type:'bar',data:scenarios.map(s=>Math.round(s.fund.change/1e4)),
+                 itemStyle:{color:p=>p.value>0?C.rose:C.emerald,borderRadius:[4,4,0,0]},barWidth:'30%'},
+                {name:'受益率(%)',type:'line',data:scenarios.map(s=>s.benefit.benefit_ratio),
+                 lineStyle:{width:2,color:C.amber},itemStyle:{color:C.amber},symbolSize:5}
+            ]
+        });
+    }catch(e){}
+})();
+
+document.getElementById('reimb-slider').addEventListener('input', async function(){
+    const v = parseInt(this.value);
+    document.getElementById('reimb-val').textContent = (v>=0?'+':'')+v+'%';
+    try{
+        const res = await fetch('/api/sandbox/simulate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reimb_rate_delta:v})});
+        const d = await res.json();
+        if(d.error) throw new Error(d.error);
+        document.getElementById('sb-fund').textContent = '¥'+Math.round(d.fund_change).toLocaleString();
+        document.getElementById('sb-fund-pct').textContent = (d.fund_change_pct>=0?'+':'')+d.fund_change_pct+'%';
+        document.getElementById('sb-benefit').textContent = d.benefit_ratio+'%';
+    }catch(e){
+        showToast('模拟计算失败: '+e.message);
+    }
+});
+
+// ⑥ Causal
+(async()=>{
+    let data;
+    try{ data = await fetchJSON('/api/causal'); }catch(e){ return; }
+    // PSM
+    const psmC = echarts.init(document.getElementById('chart-psm'));
+    psmC.setOption({
+        title:{text:'ATE',left:'center',top:5,textStyle:{color:C.textHi,fontSize:11}},
+        tooltip:{...baseTooltip},
+        grid:{left:45,right:15,top:35,bottom:25},
+        xAxis:{type:'category',data:['自付比','次均费用'],...baseAxis},
+        yAxis:{type:'value',...baseAxis},
+        series:[{type:'bar',data:[
+            {value:data.psm.ate_self_pay,itemStyle:{color:C.violet,borderRadius:[4,4,0,0]}},
+            {value:Math.round(data.psm.ate_expense),itemStyle:{color:C.cyan,borderRadius:[4,4,0,0]}}
+        ],barWidth:'25%',label:{show:true,position:'top',color:C.text,fontSize:9}}]
+    });
+    // DML
+    const dmlC = echarts.init(document.getElementById('chart-dml'));
+    const ds=data.double_ml;
+    dmlC.setOption({
+        title:{text:'ATE + 95% CI',left:'center',top:5,textStyle:{color:C.textHi,fontSize:11}},
+        tooltip:{...baseTooltip,formatter:p=>`${p.name}<br/>ATE: ${p.value[1]}<br/>CI: [${p.value[2]}, ${p.value[3]}]`},
+        grid:{left:50,right:15,top:35,bottom:25},
+        xAxis:{type:'category',data:['自付比','次均费用'],...baseAxis},
+        yAxis:{type:'value',...baseAxis},
+        series:[{
+            type:'scatter',symbolSize:14,
+            data:[
+                {name:'自付比',value:[0,ds.ate_self_pay,ds.ci_self_pay[0],ds.ci_self_pay[1]],itemStyle:{color:C.violet}},
+                {name:'次均费用',value:[1,ds.ate_expense,ds.ci_expense[0],ds.ci_expense[1]],itemStyle:{color:C.cyan}}
+            ],
+            label:{show:true,position:'right',formatter:p=>p.value[1].toFixed(2),color:C.text,fontSize:9}
+        },{
+            type:'custom',renderItem:(params,api)=>{
+                const p=api.coord([api.value(0),api.value(2)]),q=api.coord([api.value(0),api.value(3)]);
+                return{type:'line',shape:{x1:p[0],y1:p[1],x2:q[0],y2:q[1]},style:{stroke:C.text,lineWidth:1.5}};
+            },data:[{value:[0,ds.ate_self_pay,ds.ci_self_pay[0],ds.ci_self_pay[1]]},{value:[1,ds.ate_expense,ds.ci_expense[0],ds.ci_expense[1]]}]
+        }]
+    });
+    // Conclusion
+    const pp = data.psm.p_value_self || 1;
+    const concl = pp < 0.05
+        ? `<p style="color:${C.rose};font-size:12px;font-weight:600">剔除混杂后，险种对自付比有显著因果效应</p>
+           <p style="color:${C.text};font-size:11px" class="mt-1">PSM ATE = ${data.psm.ate_self_pay.toFixed(6)}</p>
+           <p class="mono mt-1" style="color:${C.textMute||C.text};font-size:10px">p = ${pp.toFixed(4)}</p>`
+        : `<p style="color:${C.emerald};font-size:12px;font-weight:600">剔除混杂后，险种对自付比无显著因果效应</p>
+           <p style="color:${C.text};font-size:11px" class="mt-1">表面差异实际由人口结构差异解释</p>
+           <p class="mono mt-1" style="color:${C.text};font-size:10px;opacity:0.6">PSM p=${pp.toFixed(4)} · DML ATE=${ds.ate_self_pay.toFixed(4)}</p>`;
+    document.getElementById('causal-conclusion').innerHTML = concl;
+
+    // PSM Balance chart
+    const balData = await fetchJSON('/api/psm_balance');
+    const balC = echarts.init(document.getElementById('chart-psm-balance'));
+    charts.psmBalance = balC;
+    balC.setOption({
+        tooltip:{...baseTooltip,trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>ps.map(p=>`${p.marker}${p.seriesName}: ${p.value}`).join('<br/>')},
+        legend:{data:['匹配前','匹配后'],textStyle:{color:C.text,fontSize:10},top:0,itemWidth:10,itemHeight:3},
+        grid:{left:45,right:15,top:28,bottom:25},
+        xAxis:{type:'category',data:balData.confounders,...baseAxis,axisLabel:{color:C.text,fontSize:9}},
+        yAxis:{type:'value',name:'SMD',nameTextStyle:{color:C.text,fontSize:9},...baseAxis},
+        series:[
+            {name:'匹配前',type:'bar',data:balData.before.map(v=>v.toFixed(3)),itemStyle:{color:C.rose,borderRadius:[4,4,0,0]},barWidth:'30%'},
+            {name:'匹配后',type:'bar',data:balData.after.map(v=>v.toFixed(3)),itemStyle:{color:C.emerald,borderRadius:[4,4,0,0]},barWidth:'30%'},
+            {type:'line',data:balData.confounders.map(()=>0.1),lineStyle:{type:'dashed',color:C.amber,width:1},symbol:'none',silent:true},
+            {type:'line',data:balData.confounders.map(()=>-0.1),lineStyle:{type:'dashed',color:C.amber,width:1},symbol:'none',silent:true}
+        ]
+    });
+})();
+
+// Feature Importance charts
+(async()=>{
+    let data;
+    try{ data = await fetchJSON('/api/feature_importance'); }catch(e){ return; }
+    const colors = {expense_regressor:C.blue, high_cost_classifier:C.rose, visit_type_classifier:C.cyan};
+    const ids = {expense_regressor:'chart-fi-expense', high_cost_classifier:'chart-fi-risk', visit_type_classifier:'chart-fi-visit'};
+    // Bilingual feature name mapping
+    const featMap = {
+        'age':'年龄 Age','item_count':'项目数 Items','reimbursement_rate':'报销率 Rate',
+        'reimbursed_amount':'报销额 Reimb.','self_paid_amount':'自付额 Self-pay',
+        'gender':'性别 Gender','insurance_type':'险种 Insurance','region':'地区 Region',
+        'hospital':'医院 Hospital','department':'科室 Dept','diagnosis':'诊断 Diagnosis',
+        'visit_type':'就诊类型 Type','age_group':'年龄段 AgeGroup','year_month':'年月 Month'
+    };
+
+    for (const [key, chartId] of Object.entries(ids)) {
+        const model = data[key];
+        if (!model) continue;
+        const feats = model.features.slice(0, 10).reverse();
+        const chart = echarts.init(document.getElementById(chartId));
+        charts[key] = chart;
+        chart.setOption({
+            tooltip:{...baseTooltip,trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>`${featMap[ps[0].name]||ps[0].name}: ${ps[0].value}`},
+            grid:{left:130,right:40,top:10,bottom:20},
+            xAxis:{type:'value',name:'重要性 Importance',nameTextStyle:{color:C.text,fontSize:9},...baseAxis,axisLabel:{color:C.text,fontSize:9}},
+            yAxis:{type:'category',data:feats.map(f=>featMap[f.name]||f.name),axisLine:{lineStyle:{color:C.border}},axisLabel:{color:C.text,fontSize:10,rotate:0,interval:0}},
+            series:[{
+                type:'bar',
+                data:feats.map(f=>({value:f.value,itemStyle:{color:colors[key],borderRadius:[0,4,4,0]}})),
+                barWidth:'50%',
+                label:{show:true,position:'right',color:C.text,fontSize:9,formatter:'{c}'}
+            }]
+        });
+    }
+})();
+
+// Training curve chart
+(async()=>{
+    let data;
+    try{ data = await fetchJSON('/api/training_curve'); }catch(e){ return; }
+    const chart = echarts.init(document.getElementById('chart-training'));
+    charts.training = chart;
+    chart.setOption({
+        tooltip:{...baseTooltip,trigger:'axis'},
+        legend:{data:['损失 Loss','准确率 Accuracy'],textStyle:{color:C.text,fontSize:10},top:0,itemWidth:10,itemHeight:3},
+        grid:{left:45,right:40,top:28,bottom:25},
+        xAxis:{type:'category',name:'轮次 Epoch',nameTextStyle:{color:C.text,fontSize:9},data:data.epochs.map(e=>'E'+e),...baseAxis,axisLabel:{color:C.text,fontSize:8}},
+        yAxis:[
+            {type:'value',name:'损失 Loss',nameTextStyle:{color:C.text,fontSize:9},...baseAxis,min:2.5,max:2.8},
+            {type:'value',name:'准确率 Acc',nameTextStyle:{color:C.text,fontSize:9},...baseAxis,splitLine:{show:false}}
+        ],
+        series:[
+            {name:'损失 Loss',type:'line',smooth:true,data:data.loss,lineStyle:{width:2,color:C.rose},itemStyle:{color:C.rose},symbol:'none',
+             areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(251,113,133,0.2)'},{offset:1,color:'rgba(251,113,133,0)'}])}},
+            {name:'准确率 Accuracy',type:'line',yAxisIndex:1,smooth:true,data:data.acc,lineStyle:{width:2,color:C.cyan},itemStyle:{color:C.cyan},symbol:'none'}
+        ]
+    });
+})();
+
+// Resize
+window.addEventListener('resize', ()=>{ Object.values(charts).forEach(c=>c&&c.resize()); sbChart&&sbChart.resize(); });
+</script>
+</body>
+</html>

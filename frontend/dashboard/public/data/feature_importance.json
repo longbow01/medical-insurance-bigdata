@@ -1,0 +1,185 @@
+{
+  "expense_regressor": {
+    "label": "费用回归模型",
+    "features": [
+      {
+        "name": "self_paid",
+        "value": 0.4647
+      },
+      {
+        "name": "reimbursed",
+        "value": 0.4227
+      },
+      {
+        "name": "reimb_rate",
+        "value": 0.0444
+      },
+      {
+        "name": "visit_type",
+        "value": 0.0114
+      },
+      {
+        "name": "diagnosis",
+        "value": 0.0085
+      },
+      {
+        "name": "item_count",
+        "value": 0.0084
+      },
+      {
+        "name": "age",
+        "value": 0.0076
+      },
+      {
+        "name": "hospital",
+        "value": 0.0073
+      },
+      {
+        "name": "year_month",
+        "value": 0.0067
+      },
+      {
+        "name": "age_group",
+        "value": 0.0046
+      },
+      {
+        "name": "region",
+        "value": 0.0046
+      },
+      {
+        "name": "insurance",
+        "value": 0.0044
+      },
+      {
+        "name": "department",
+        "value": 0.0031
+      },
+      {
+        "name": "gender",
+        "value": 0.0016
+      }
+    ]
+  },
+  "high_cost_classifier": {
+    "label": "高费用风险分类",
+    "features": [
+      {
+        "name": "self_paid",
+        "value": 0.5675
+      },
+      {
+        "name": "reimbursed",
+        "value": 0.2191
+      },
+      {
+        "name": "reimb_rate",
+        "value": 0.1224
+      },
+      {
+        "name": "item_count",
+        "value": 0.033
+      },
+      {
+        "name": "year_month",
+        "value": 0.0097
+      },
+      {
+        "name": "age_group",
+        "value": 0.0077
+      },
+      {
+        "name": "age",
+        "value": 0.0062
+      },
+      {
+        "name": "department",
+        "value": 0.0062
+      },
+      {
+        "name": "diagnosis",
+        "value": 0.0061
+      },
+      {
+        "name": "gender",
+        "value": 0.0054
+      },
+      {
+        "name": "region",
+        "value": 0.0049
+      },
+      {
+        "name": "hospital",
+        "value": 0.0042
+      },
+      {
+        "name": "visit_type",
+        "value": 0.0039
+      },
+      {
+        "name": "insurance",
+        "value": 0.0036
+      }
+    ]
+  },
+  "visit_type_classifier": {
+    "label": "就诊类型分类",
+    "features": [
+      {
+        "name": "visit_type",
+        "value": 0.9681
+      },
+      {
+        "name": "item_count",
+        "value": 0.0039
+      },
+      {
+        "name": "age",
+        "value": 0.0029
+      },
+      {
+        "name": "department",
+        "value": 0.0028
+      },
+      {
+        "name": "reimb_rate",
+        "value": 0.0027
+      },
+      {
+        "name": "insurance",
+        "value": 0.0026
+      },
+      {
+        "name": "reimbursed",
+        "value": 0.0024
+      },
+      {
+        "name": "diagnosis",
+        "value": 0.0024
+      },
+      {
+        "name": "region",
+        "value": 0.0024
+      },
+      {
+        "name": "self_paid",
+        "value": 0.0023
+      },
+      {
+        "name": "year_month",
+        "value": 0.0023
+      },
+      {
+        "name": "hospital",
+        "value": 0.002
+      },
+      {
+        "name": "age_group",
+        "value": 0.002
+      },
+      {
+        "name": "gender",
+        "value": 0.0013
+      }
+    ]
+  }
+}

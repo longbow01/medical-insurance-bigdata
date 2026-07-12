@@ -1,0 +1,42 @@
+[
+  {
+    "name": "总费用",
+    "value": 14533.72,
+    "type": "total"
+  },
+  {
+    "name": "手术费用",
+    "value": 12008.88,
+    "type": "decrease",
+    "color": "#06B6D4"
+  },
+  {
+    "name": "床位护理",
+    "value": 1202.04,
+    "type": "decrease",
+    "color": "#10B981"
+  },
+  {
+    "name": "诊疗操作",
+    "value": 734.15,
+    "type": "decrease",
+    "color": "#F59E0B"
+  },
+  {
+    "name": "检验检查",
+    "value": 477.39,
+    "type": "decrease",
+    "color": "#3B82F6"
+  },
+  {
+    "name": "药品",
+    "value": 111.27,
+    "type": "decrease",
+    "color": "#8B5CF6"
+  },
+  {
+    "name": "余额",
+    "value": -0.0,
+    "type": "remaining"
+  }
+]

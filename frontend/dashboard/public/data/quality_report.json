@@ -1,0 +1,122 @@
+[
+  {
+    "table_name": "ods_insurance_info",
+    "dimension": "有效性",
+    "rule": "年龄 0-110",
+    "total": 5050,
+    "pass": 5026,
+    "fail": 24,
+    "pass_rate": 99.52,
+    "issues": "含有0岁或>110岁异常值"
+  },
+  {
+    "table_name": "ods_medical_record",
+    "dimension": "一致性",
+    "rule": "诊断语言统一",
+    "total": 9871,
+    "pass": 8935,
+    "fail": 936,
+    "pass_rate": 90.52,
+    "issues": "英文诊断需映射"
+  },
+  {
+    "table_name": "ods_medical_record",
+    "dimension": "一致性",
+    "rule": "日期格式统一",
+    "total": 9871,
+    "pass": 7829,
+    "fail": 2042,
+    "pass_rate": 79.31,
+    "issues": "含/分隔符需统一"
+  },
+  {
+    "table_name": "ods_expense_detail",
+    "dimension": "一致性",
+    "rule": "报销标志编码",
+    "total": 15323,
+    "pass": 15323,
+    "fail": 0,
+    "pass_rate": 100.0,
+    "issues": "Y/N和是/否混用"
+  },
+  {
+    "table_name": "ods_expense_detail",
+    "dimension": "有效性",
+    "rule": "非负总额",
+    "total": 15323,
+    "pass": 15255,
+    "fail": 68,
+    "pass_rate": 99.56,
+    "issues": "含有负总额"
+  },
+  {
+    "table_name": "ods_expense_detail",
+    "dimension": "完整性",
+    "rule": "报销+自付=总额",
+    "total": 15323,
+    "pass": 15117,
+    "fail": 206,
+    "pass_rate": 98.66,
+    "issues": "总额≠报销+自付"
+  },
+  {
+    "table_name": "ods_insurance_info",
+    "dimension": "完整性",
+    "rule": "name 非空",
+    "total": 5050,
+    "pass": 5027,
+    "fail": 23,
+    "pass_rate": 99.54,
+    "issues": ""
+  },
+  {
+    "table_name": "ods_insurance_info",
+    "dimension": "完整性",
+    "rule": "gender 非空",
+    "total": 5050,
+    "pass": 5039,
+    "fail": 11,
+    "pass_rate": 99.78,
+    "issues": ""
+  },
+  {
+    "table_name": "ods_insurance_info",
+    "dimension": "完整性",
+    "rule": "id_card 非空",
+    "total": 5050,
+    "pass": 4998,
+    "fail": 52,
+    "pass_rate": 98.97,
+    "issues": ""
+  },
+  {
+    "table_name": "ods_insurance_info",
+    "dimension": "完整性",
+    "rule": "region 非空",
+    "total": 5050,
+    "pass": 5034,
+    "fail": 16,
+    "pass_rate": 99.68,
+    "issues": ""
+  },
+  {
+    "table_name": "ods_insurance_info",
+    "dimension": "一致性",
+    "rule": "险种标准值域",
+    "total": 5050,
+    "pass": 4973,
+    "fail": 77,
+    "pass_rate": 98.48,
+    "issues": "包含缩写: 城乡/城职/灵活"
+  },
+  {
+    "table_name": "ods_insurance_info",
+    "dimension": "唯一性",
+    "rule": "person_id 唯一",
+    "total": 5050,
+    "pass": 5000,
+    "fail": 50,
+    "pass_rate": 99.01,
+    "issues": ""
+  }
+]

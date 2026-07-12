@@ -1,0 +1,229 @@
+{
+  "hospitals": [
+    "市第一人民医院",
+    "市中心医院",
+    "市第二人民医院",
+    "市第三人民医院",
+    "市妇幼保健院"
+  ],
+  "departments": [
+    "消化内科",
+    "口腔科",
+    "内分泌科",
+    "肾内科",
+    "急诊科",
+    "呼吸内科"
+  ],
+  "data": [
+    {
+      "hospital": "市妇幼保健院",
+      "department": "肾内科",
+      "avg_expense": 11568.1,
+      "visit_count": 55,
+      "total_expense": 636245.74
+    },
+    {
+      "hospital": "市妇幼保健院",
+      "department": "呼吸内科",
+      "avg_expense": 9510.35,
+      "visit_count": 64,
+      "total_expense": 608662.37
+    },
+    {
+      "hospital": "市第三人民医院",
+      "department": "内分泌科",
+      "avg_expense": 12861.74,
+      "visit_count": 77,
+      "total_expense": 990353.69
+    },
+    {
+      "hospital": "市妇幼保健院",
+      "department": "内分泌科",
+      "avg_expense": 9478.53,
+      "visit_count": 58,
+      "total_expense": 549754.53
+    },
+    {
+      "hospital": "市第一人民医院",
+      "department": "呼吸内科",
+      "avg_expense": 20302.77,
+      "visit_count": 129,
+      "total_expense": 2619057.57
+    },
+    {
+      "hospital": "市妇幼保健院",
+      "department": "口腔科",
+      "avg_expense": 12169.42,
+      "visit_count": 58,
+      "total_expense": 705826.34
+    },
+    {
+      "hospital": "市第二人民医院",
+      "department": "内分泌科",
+      "avg_expense": 19516.65,
+      "visit_count": 81,
+      "total_expense": 1580848.48
+    },
+    {
+      "hospital": "市第一人民医院",
+      "department": "口腔科",
+      "avg_expense": 14106.33,
+      "visit_count": 142,
+      "total_expense": 2003099.12
+    },
+    {
+      "hospital": "市第二人民医院",
+      "department": "肾内科",
+      "avg_expense": 19147.83,
+      "visit_count": 60,
+      "total_expense": 1148870.02
+    },
+    {
+      "hospital": "市第一人民医院",
+      "department": "内分泌科",
+      "avg_expense": 15776.31,
+      "visit_count": 116,
+      "total_expense": 1830051.64
+    },
+    {
+      "hospital": "市第三人民医院",
+      "department": "消化内科",
+      "avg_expense": 13185.21,
+      "visit_count": 65,
+      "total_expense": 857038.66
+    },
+    {
+      "hospital": "市中心医院",
+      "department": "消化内科",
+      "avg_expense": 12016.41,
+      "visit_count": 123,
+      "total_expense": 1478018.28
+    },
+    {
+      "hospital": "市第三人民医院",
+      "department": "呼吸内科",
+      "avg_expense": 12458.15,
+      "visit_count": 43,
+      "total_expense": 535700.51
+    },
+    {
+      "hospital": "市中心医院",
+      "department": "肾内科",
+      "avg_expense": 13003.06,
+      "visit_count": 123,
+      "total_expense": 1599376.72
+    },
+    {
+      "hospital": "市第二人民医院",
+      "department": "急诊科",
+      "avg_expense": 8464.07,
+      "visit_count": 58,
+      "total_expense": 490916.27
+    },
+    {
+      "hospital": "市第二人民医院",
+      "department": "消化内科",
+      "avg_expense": 13977.46,
+      "visit_count": 76,
+      "total_expense": 1062286.66
+    },
+    {
+      "hospital": "市第一人民医院",
+      "department": "消化内科",
+      "avg_expense": 11777.84,
+      "visit_count": 136,
+      "total_expense": 1601786.24
+    },
+    {
+      "hospital": "市第二人民医院",
+      "department": "口腔科",
+      "avg_expense": 18227.56,
+      "visit_count": 60,
+      "total_expense": 1093653.85
+    },
+    {
+      "hospital": "市第二人民医院",
+      "department": "呼吸内科",
+      "avg_expense": 12413.01,
+      "visit_count": 78,
+      "total_expense": 968215.12
+    },
+    {
+      "hospital": "市第三人民医院",
+      "department": "口腔科",
+      "avg_expense": 11128.21,
+      "visit_count": 62,
+      "total_expense": 689948.77
+    },
+    {
+      "hospital": "市第三人民医院",
+      "department": "急诊科",
+      "avg_expense": 13640.01,
+      "visit_count": 70,
+      "total_expense": 954800.86
+    },
+    {
+      "hospital": "市妇幼保健院",
+      "department": "消化内科",
+      "avg_expense": 17625.01,
+      "visit_count": 72,
+      "total_expense": 1269000.94
+    },
+    {
+      "hospital": "市中心医院",
+      "department": "口腔科",
+      "avg_expense": 12797.75,
+      "visit_count": 137,
+      "total_expense": 1753291.36
+    },
+    {
+      "hospital": "市第三人民医院",
+      "department": "肾内科",
+      "avg_expense": 19908.54,
+      "visit_count": 79,
+      "total_expense": 1572774.97
+    },
+    {
+      "hospital": "市中心医院",
+      "department": "内分泌科",
+      "avg_expense": 17816.79,
+      "visit_count": 117,
+      "total_expense": 2084564.74
+    },
+    {
+      "hospital": "市妇幼保健院",
+      "department": "急诊科",
+      "avg_expense": 21260.43,
+      "visit_count": 64,
+      "total_expense": 1360667.25
+    },
+    {
+      "hospital": "市中心医院",
+      "department": "呼吸内科",
+      "avg_expense": 13475.59,
+      "visit_count": 144,
+      "total_expense": 1940485.6
+    },
+    {
+      "hospital": "市第一人民医院",
+      "department": "肾内科",
+      "avg_expense": 13573.03,
+      "visit_count": 126,
+      "total_expense": 1710202.14
+    },
+    {
+      "hospital": "市中心医院",
+      "department": "急诊科",
+      "avg_expense": 15881.26,
+      "visit_count": 118,
+      "total_expense": 1873988.31
+    },
+    {
+      "hospital": "市第一人民医院",
+      "department": "急诊科",
+      "avg_expense": 14432.79,
+      "visit_count": 127,
+      "total_expense": 1832964.23
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "手术费用",
+    "value": 120088790.02,
+    "value_wan": 12008.88,
+    "reimbursed": 66705793.75,
+    "self_paid": 54139126.62,
+    "color": "#06B6D4"
+  },
+  {
+    "name": "床位护理",
+    "value": 12020380.07,
+    "value_wan": 1202.04,
+    "reimbursed": 6837875.88,
+    "self_paid": 5271776.35,
+    "color": "#10B981"
+  },
+  {
+    "name": "诊疗操作",
+    "value": 7341471.6,
+    "value_wan": 734.15,
+    "reimbursed": 4139679.94,
+    "self_paid": 3235061.08,
+    "color": "#F59E0B"
+  },
+  {
+    "name": "检验检查",
+    "value": 4773887.83,
+    "value_wan": 477.39,
+    "reimbursed": 2679907.98,
+    "self_paid": 2142690.13,
+    "color": "#3B82F6"
+  },
+  {
+    "name": "药品",
+    "value": 1112674.21,
+    "value_wan": 111.27,
+    "reimbursed": 639210.95,
+    "self_paid": 484093.65,
+    "color": "#8B5CF6"
+  }
+]

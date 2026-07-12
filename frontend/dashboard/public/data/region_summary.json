@@ -1,0 +1,167 @@
+[
+  {
+    "name": "郑州市",
+    "value": 1135.1,
+    "insured_count": 317,
+    "total_expense": 11351024.3,
+    "per_capita_expense": 35807.65,
+    "avg_reimb_rate": 55.15,
+    "total_reimbursed": 6071537.9,
+    "total_self_paid": 5385453.21,
+    "total_visits": 671
+  },
+  {
+    "name": "信阳市",
+    "value": 1125.77,
+    "insured_count": 353,
+    "total_expense": 11257729.98,
+    "per_capita_expense": 31891.59,
+    "avg_reimb_rate": 55.51,
+    "total_reimbursed": 6413576.72,
+    "total_self_paid": 4855732.18,
+    "total_visits": 705
+  },
+  {
+    "name": "平顶山市",
+    "value": 1074.41,
+    "insured_count": 381,
+    "total_expense": 10744118.62,
+    "per_capita_expense": 28199.79,
+    "avg_reimb_rate": 54.72,
+    "total_reimbursed": 6123056.18,
+    "total_self_paid": 4671700.05,
+    "total_visits": 734
+  },
+  {
+    "name": "许昌市",
+    "value": 1025.93,
+    "insured_count": 344,
+    "total_expense": 10259330.05,
+    "per_capita_expense": 29823.63,
+    "avg_reimb_rate": 65.43,
+    "total_reimbursed": 5568545.4,
+    "total_self_paid": 4850615.83,
+    "total_visits": 690
+  },
+  {
+    "name": "南阳市",
+    "value": 1005.61,
+    "insured_count": 353,
+    "total_expense": 10056053.3,
+    "per_capita_expense": 28487.4,
+    "avg_reimb_rate": 56.16,
+    "total_reimbursed": 5642292.37,
+    "total_self_paid": 4442929.09,
+    "total_visits": 729
+  },
+  {
+    "name": "周口市",
+    "value": 987.5,
+    "insured_count": 328,
+    "total_expense": 9875024.99,
+    "per_capita_expense": 30106.78,
+    "avg_reimb_rate": 58.08,
+    "total_reimbursed": 5602966.95,
+    "total_self_paid": 4306810.23,
+    "total_visits": 649
+  },
+  {
+    "name": "鹤壁市",
+    "value": 986.99,
+    "insured_count": 342,
+    "total_expense": 9869868.33,
+    "per_capita_expense": 28859.26,
+    "avg_reimb_rate": 54.38,
+    "total_reimbursed": 5685511.02,
+    "total_self_paid": 4212549.61,
+    "total_visits": 686
+  },
+  {
+    "name": "驻马店市",
+    "value": 965.55,
+    "insured_count": 301,
+    "total_expense": 9655476.43,
+    "per_capita_expense": 32077.99,
+    "avg_reimb_rate": 55.13,
+    "total_reimbursed": 5633961.88,
+    "total_self_paid": 4058295.97,
+    "total_visits": 630
+  },
+  {
+    "name": "安阳市",
+    "value": 961.16,
+    "insured_count": 339,
+    "total_expense": 9611647.75,
+    "per_capita_expense": 28352.94,
+    "avg_reimb_rate": 54.59,
+    "total_reimbursed": 4943362.72,
+    "total_self_paid": 4681994.49,
+    "total_visits": 639
+  },
+  {
+    "name": "商丘市",
+    "value": 930.45,
+    "insured_count": 327,
+    "total_expense": 9304463.14,
+    "per_capita_expense": 28454.02,
+    "avg_reimb_rate": 53.27,
+    "total_reimbursed": 5158440.03,
+    "total_self_paid": 4196031.39,
+    "total_visits": 680
+  },
+  {
+    "name": "漯河市",
+    "value": 910.99,
+    "insured_count": 318,
+    "total_expense": 9109912.62,
+    "per_capita_expense": 28647.52,
+    "avg_reimb_rate": 54.92,
+    "total_reimbursed": 4872720.72,
+    "total_self_paid": 4297307.4,
+    "total_visits": 635
+  },
+  {
+    "name": "洛阳市",
+    "value": 903.96,
+    "insured_count": 326,
+    "total_expense": 9039607.08,
+    "per_capita_expense": 27728.86,
+    "avg_reimb_rate": 55.87,
+    "total_reimbursed": 5128085.89,
+    "total_self_paid": 4003605.04,
+    "total_visits": 644
+  },
+  {
+    "name": "新乡市",
+    "value": 858.09,
+    "insured_count": 303,
+    "total_expense": 8580886.76,
+    "per_capita_expense": 28319.76,
+    "avg_reimb_rate": 54.7,
+    "total_reimbursed": 4783738.82,
+    "total_self_paid": 3881394.04,
+    "total_visits": 557
+  },
+  {
+    "name": "开封市",
+    "value": 840.22,
+    "insured_count": 341,
+    "total_expense": 8402190.57,
+    "per_capita_expense": 24639.86,
+    "avg_reimb_rate": 56.97,
+    "total_reimbursed": 4772352.02,
+    "total_self_paid": 3644530.45,
+    "total_visits": 622
+  },
+  {
+    "name": "焦作市",
+    "value": 821.99,
+    "insured_count": 327,
+    "total_expense": 8219869.81,
+    "per_capita_expense": 25137.22,
+    "avg_reimb_rate": 56.66,
+    "total_reimbursed": 4602319.88,
+    "total_self_paid": 3783798.85,
+    "total_visits": 600
+  }
+]

@@ -1,0 +1,339 @@
+{
+  "nodes": [
+    {
+      "name": "中风险"
+    },
+    {
+      "name": "低风险"
+    },
+    {
+      "name": "信阳市"
+    },
+    {
+      "name": "南阳市"
+    },
+    {
+      "name": "周口市"
+    },
+    {
+      "name": "商丘市"
+    },
+    {
+      "name": "城乡居民"
+    },
+    {
+      "name": "城镇职工"
+    },
+    {
+      "name": "安阳市"
+    },
+    {
+      "name": "平顶山市"
+    },
+    {
+      "name": "开封市"
+    },
+    {
+      "name": "新乡市"
+    },
+    {
+      "name": "洛阳市"
+    },
+    {
+      "name": "漯河市"
+    },
+    {
+      "name": "灵活就业"
+    },
+    {
+      "name": "焦作市"
+    },
+    {
+      "name": "许昌市"
+    },
+    {
+      "name": "郑州市"
+    },
+    {
+      "name": "驻马店市"
+    },
+    {
+      "name": "高风险"
+    },
+    {
+      "name": "鹤壁市"
+    }
+  ],
+  "links": [
+    {
+      "source": "许昌市",
+      "target": "城乡居民",
+      "value": 147
+    },
+    {
+      "source": "城乡居民",
+      "target": "低风险",
+      "value": 1693
+    },
+    {
+      "source": "许昌市",
+      "target": "灵活就业",
+      "value": 47
+    },
+    {
+      "source": "灵活就业",
+      "target": "低风险",
+      "value": 586
+    },
+    {
+      "source": "洛阳市",
+      "target": "城乡居民",
+      "value": 120
+    },
+    {
+      "source": "信阳市",
+      "target": "灵活就业",
+      "value": 53
+    },
+    {
+      "source": "灵活就业",
+      "target": "高风险",
+      "value": 45
+    },
+    {
+      "source": "焦作市",
+      "target": "城镇职工",
+      "value": 151
+    },
+    {
+      "source": "城镇职工",
+      "target": "低风险",
+      "value": 1815
+    },
+    {
+      "source": "南阳市",
+      "target": "城乡居民",
+      "value": 141
+    },
+    {
+      "source": "周口市",
+      "target": "城镇职工",
+      "value": 124
+    },
+    {
+      "source": "信阳市",
+      "target": "城镇职工",
+      "value": 151
+    },
+    {
+      "source": "城镇职工",
+      "target": "高风险",
+      "value": 151
+    },
+    {
+      "source": "城镇职工",
+      "target": "中风险",
+      "value": 233
+    },
+    {
+      "source": "安阳市",
+      "target": "城镇职工",
+      "value": 166
+    },
+    {
+      "source": "新乡市",
+      "target": "城镇职工",
+      "value": 144
+    },
+    {
+      "source": "郑州市",
+      "target": "城乡居民",
+      "value": 128
+    },
+    {
+      "source": "城乡居民",
+      "target": "中风险",
+      "value": 215
+    },
+    {
+      "source": "驻马店市",
+      "target": "城乡居民",
+      "value": 121
+    },
+    {
+      "source": "漯河市",
+      "target": "城乡居民",
+      "value": 133
+    },
+    {
+      "source": "城乡居民",
+      "target": "高风险",
+      "value": 132
+    },
+    {
+      "source": "鹤壁市",
+      "target": "城乡居民",
+      "value": 136
+    },
+    {
+      "source": "周口市",
+      "target": "城乡居民",
+      "value": 155
+    },
+    {
+      "source": "商丘市",
+      "target": "城镇职工",
+      "value": 141
+    },
+    {
+      "source": "郑州市",
+      "target": "城镇职工",
+      "value": 143
+    },
+    {
+      "source": "平顶山市",
+      "target": "城乡居民",
+      "value": 162
+    },
+    {
+      "source": "安阳市",
+      "target": "灵活就业",
+      "value": 48
+    },
+    {
+      "source": "灵活就业",
+      "target": "中风险",
+      "value": 90
+    },
+    {
+      "source": "开封市",
+      "target": "灵活就业",
+      "value": 52
+    },
+    {
+      "source": "新乡市",
+      "target": "灵活就业",
+      "value": 39
+    },
+    {
+      "source": "许昌市",
+      "target": "城镇职工",
+      "value": 147
+    },
+    {
+      "source": "新乡市",
+      "target": "城乡居民",
+      "value": 120
+    },
+    {
+      "source": "漯河市",
+      "target": "城镇职工",
+      "value": 143
+    },
+    {
+      "source": "南阳市",
+      "target": "灵活就业",
+      "value": 55
+    },
+    {
+      "source": "信阳市",
+      "target": "城乡居民",
+      "value": 149
+    },
+    {
+      "source": "焦作市",
+      "target": "城乡居民",
+      "value": 123
+    },
+    {
+      "source": "开封市",
+      "target": "城乡居民",
+      "value": 140
+    },
+    {
+      "source": "驻马店市",
+      "target": "灵活就业",
+      "value": 50
+    },
+    {
+      "source": "洛阳市",
+      "target": "城镇职工",
+      "value": 147
+    },
+    {
+      "source": "周口市",
+      "target": "灵活就业",
+      "value": 45
+    },
+    {
+      "source": "开封市",
+      "target": "城镇职工",
+      "value": 145
+    },
+    {
+      "source": "鹤壁市",
+      "target": "城镇职工",
+      "value": 156
+    },
+    {
+      "source": "商丘市",
+      "target": "灵活就业",
+      "value": 38
+    },
+    {
+      "source": "平顶山市",
+      "target": "灵活就业",
+      "value": 61
+    },
+    {
+      "source": "平顶山市",
+      "target": "城镇职工",
+      "value": 158
+    },
+    {
+      "source": "驻马店市",
+      "target": "城镇职工",
+      "value": 130
+    },
+    {
+      "source": "商丘市",
+      "target": "城乡居民",
+      "value": 140
+    },
+    {
+      "source": "郑州市",
+      "target": "灵活就业",
+      "value": 46
+    },
+    {
+      "source": "安阳市",
+      "target": "城乡居民",
+      "value": 125
+    },
+    {
+      "source": "南阳市",
+      "target": "城镇职工",
+      "value": 153
+    },
+    {
+      "source": "漯河市",
+      "target": "灵活就业",
+      "value": 39
+    },
+    {
+      "source": "洛阳市",
+      "target": "灵活就业",
+      "value": 56
+    },
+    {
+      "source": "鹤壁市",
+      "target": "灵活就业",
+      "value": 47
+    },
+    {
+      "source": "焦作市",
+      "target": "灵活就业",
+      "value": 45
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "month": "2023-01",
+    "visit_count": 416,
+    "total_expense": 5970864.44,
+    "total_expense_wan": 597.09,
+    "total_reimbursed": 3444103.05,
+    "total_self_paid": 2544006.25,
+    "avg_expense": 14353.04
+  },
+  {
+    "month": "2023-02",
+    "visit_count": 359,
+    "total_expense": 5648583.53,
+    "total_expense_wan": 564.86,
+    "total_reimbursed": 3032359.97,
+    "total_self_paid": 2622637.55,
+    "avg_expense": 15734.22
+  },
+  {
+    "month": "2023-03",
+    "visit_count": 419,
+    "total_expense": 6051033.21,
+    "total_expense_wan": 605.1,
+    "total_reimbursed": 3395393.09,
+    "total_self_paid": 2704439.05,
+    "avg_expense": 14441.61
+  },
+  {
+    "month": "2023-04",
+    "visit_count": 397,
+    "total_expense": 6020528.88,
+    "total_expense_wan": 602.05,
+    "total_reimbursed": 3219616.44,
+    "total_self_paid": 2814199.25,
+    "avg_expense": 15165.06
+  },
+  {
+    "month": "2023-05",
+    "visit_count": 415,
+    "total_expense": 6536359.54,
+    "total_expense_wan": 653.64,
+    "total_reimbursed": 3432664.72,
+    "total_self_paid": 3111643.11,
+    "avg_expense": 15750.26
+  },
+  {
+    "month": "2023-06",
+    "visit_count": 405,
+    "total_expense": 6237147.6,
+    "total_expense_wan": 623.71,
+    "total_reimbursed": 3391171.5,
+    "total_self_paid": 2848757.12,
+    "avg_expense": 15400.36
+  },
+  {
+    "month": "2023-07",
+    "visit_count": 413,
+    "total_expense": 6453740.91,
+    "total_expense_wan": 645.37,
+    "total_reimbursed": 3615698.97,
+    "total_self_paid": 2838041.94,
+    "avg_expense": 15626.49
+  },
+  {
+    "month": "2023-08",
+    "visit_count": 426,
+    "total_expense": 5995424.55,
+    "total_expense_wan": 599.54,
+    "total_reimbursed": 3327576.57,
+    "total_self_paid": 2686523.31,
+    "avg_expense": 14073.77
+  },
+  {
+    "month": "2023-09",
+    "visit_count": 396,
+    "total_expense": 4551215.8,
+    "total_expense_wan": 455.12,
+    "total_reimbursed": 2809611.19,
+    "total_self_paid": 1765379.72,
+    "avg_expense": 11492.97
+  },
+  {
+    "month": "2023-10",
+    "visit_count": 402,
+    "total_expense": 5626846.32,
+    "total_expense_wan": 562.68,
+    "total_reimbursed": 3473530.48,
+    "total_self_paid": 2222658.34,
+    "avg_expense": 13997.13
+  },
+  {
+    "month": "2023-11",
+    "visit_count": 393,
+    "total_expense": 5331113.44,
+    "total_expense_wan": 533.11,
+    "total_reimbursed": 3018666.89,
+    "total_self_paid": 2395454.55,
+    "avg_expense": 13565.17
+  },
+  {
+    "month": "2023-12",
+    "visit_count": 423,
+    "total_expense": 4898583.43,
+    "total_expense_wan": 489.86,
+    "total_reimbursed": 2827405.35,
+    "total_self_paid": 2141536.46,
+    "avg_expense": 11580.58
+  }
+]

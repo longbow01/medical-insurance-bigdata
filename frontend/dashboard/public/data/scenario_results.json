@@ -1,0 +1,202 @@
+[
+  {
+    "params": {
+      "reimb_rate_delta": 0,
+      "deductible_delta": 0.0,
+      "cap_delta": 0.0
+    },
+    "fund": {
+      "old_total": 81002468.5,
+      "new_total": 80715912.43390226,
+      "change": -286556.06609773636,
+      "change_pct": -0.3537621400979112
+    },
+    "benefit": {
+      "benefited_count": 102,
+      "benefit_ratio": 2.04,
+      "avg_self_paid_old": 13054.549566,
+      "avg_self_paid_new": 12924.258259219545
+    },
+    "equity": {
+      "old_urban_self_paid": 12942.322701227831,
+      "old_rural_self_paid": 12335.839604105573,
+      "new_urban_self_paid": 12800.768711740104,
+      "new_rural_self_paid": 12203.604488594354,
+      "old_gap": -606.4830971222582,
+      "new_gap": -597.1642231457499,
+      "gap_change": 9.318873976508257
+    },
+    "by_insurance_type": {
+      "城镇职工": {
+        "old_reimbursed": 34872594.57,
+        "new_reimbursed": 34773413.652883515
+      },
+      "城乡居民": {
+        "old_reimbursed": 31365554.95,
+        "new_reimbursed": 31263810.866335955
+      }
+    },
+    "name": "基线",
+    "color": "blue"
+  },
+  {
+    "params": {
+      "reimb_rate_delta": 3,
+      "deductible_delta": 0.0,
+      "cap_delta": 0.0
+    },
+    "fund": {
+      "old_total": 81002468.5,
+      "new_total": 85118109.02799246,
+      "change": 4115640.527992457,
+      "change_pct": 5.080882847406628
+    },
+    "benefit": {
+      "benefited_count": 4978,
+      "benefit_ratio": 99.56,
+      "avg_self_paid_old": 13054.549566,
+      "avg_self_paid_new": 12061.259404849108
+    },
+    "equity": {
+      "old_urban_self_paid": 12942.322701227831,
+      "old_rural_self_paid": 12335.839604105573,
+      "new_urban_self_paid": 11951.625307792796,
+      "new_rural_self_paid": 11387.85717502618,
+      "old_gap": -606.4830971222582,
+      "new_gap": -563.768132766616,
+      "gap_change": 42.71496435564222
+    },
+    "by_insurance_type": {
+      "城镇职工": {
+        "old_reimbursed": 34872594.57,
+        "new_reimbursed": 36678433.38059364
+      },
+      "城乡居民": {
+        "old_reimbursed": 31365554.95,
+        "new_reimbursed": 32966569.301286433
+      }
+    },
+    "name": "报销率+3%",
+    "color": "green"
+  },
+  {
+    "params": {
+      "reimb_rate_delta": 5,
+      "deductible_delta": 0.0,
+      "cap_delta": 0.0
+    },
+    "fund": {
+      "old_total": 81002468.5,
+      "new_total": 88055787.91283962,
+      "change": 7053319.412839621,
+      "change_pct": 8.707536379387774
+    },
+    "benefit": {
+      "benefited_count": 4985,
+      "benefit_ratio": 99.7,
+      "avg_self_paid_old": 13054.549566,
+      "avg_self_paid_new": 11485.350604178075
+    },
+    "equity": {
+      "old_urban_self_paid": 12942.322701227831,
+      "old_rural_self_paid": 12335.839604105573,
+      "new_urban_self_paid": 11384.967185174131,
+      "new_rural_self_paid": 10843.477857845033,
+      "old_gap": -606.4830971222582,
+      "new_gap": -541.4893273290982,
+      "gap_change": 64.99376979316003
+    },
+    "by_insurance_type": {
+      "城镇职工": {
+        "old_reimbursed": 34872594.57,
+        "new_reimbursed": 37949683.51385208
+      },
+      "城乡居民": {
+        "old_reimbursed": 31365554.95,
+        "new_reimbursed": 34102862.338499054
+      }
+    },
+    "name": "报销率+5%",
+    "color": "orange"
+  },
+  {
+    "params": {
+      "reimb_rate_delta": 10,
+      "deductible_delta": 0.0,
+      "cap_delta": 0.0
+    },
+    "fund": {
+      "old_total": 81002468.5,
+      "new_total": 95281545.02980474,
+      "change": 14279076.529804736,
+      "change_pct": 17.62795232568096
+    },
+    "benefit": {
+      "benefited_count": 4988,
+      "benefit_ratio": 99.76,
+      "avg_self_paid_old": 13054.549566,
+      "avg_self_paid_new": 10069.266621531056
+    },
+    "equity": {
+      "old_urban_self_paid": 12942.322701227831,
+      "old_rural_self_paid": 12335.839604105573,
+      "new_urban_self_paid": 9991.581624341065,
+      "new_rural_self_paid": 9505.352838621293,
+      "old_gap": -606.4830971222582,
+      "new_gap": -486.2287857197716,
+      "gap_change": 120.25431140248656
+    },
+    "by_insurance_type": {
+      "城镇职工": {
+        "old_reimbursed": 34872594.57,
+        "new_reimbursed": 41076660.666174
+      },
+      "城乡居民": {
+        "old_reimbursed": 31365554.95,
+        "new_reimbursed": 36896898.513480835
+      }
+    },
+    "name": "报销率+10%",
+    "color": "red"
+  },
+  {
+    "params": {
+      "reimb_rate_delta": -3,
+      "deductible_delta": 0.0,
+      "cap_delta": 0.0
+    },
+    "fund": {
+      "old_total": 81002468.5,
+      "new_total": 76550626.63824573,
+      "change": -4451841.861754268,
+      "change_pct": -5.495933573622227
+    },
+    "benefit": {
+      "benefited_count": 565,
+      "benefit_ratio": 11.3,
+      "avg_self_paid_old": 13054.549566,
+      "avg_self_paid_new": 13739.874953903252
+    },
+    "equity": {
+      "old_urban_self_paid": 12942.322701227831,
+      "old_rural_self_paid": 12335.839604105573,
+      "new_urban_self_paid": 13603.969999463125,
+      "new_rural_self_paid": 12975.61756389621,
+      "old_gap": -606.4830971222582,
+      "new_gap": -628.3524355669142,
+      "gap_change": -21.869338444656023
+    },
+    "by_insurance_type": {
+      "城镇职工": {
+        "old_reimbursed": 34872594.57,
+        "new_reimbursed": 32969420.638750587
+      },
+      "城乡居民": {
+        "old_reimbursed": 31365554.95,
+        "new_reimbursed": 29650532.68287835
+      }
+    },
+    "name": "报销率-3%",
+    "color": "purple"
+  }
+]

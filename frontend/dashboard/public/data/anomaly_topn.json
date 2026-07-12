@@ -1,0 +1,82 @@
+[
+  {
+    "person_id": "P202303603",
+    "anomaly_score": 1.0
+  },
+  {
+    "person_id": "P202304943",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202300728",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202301330",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202301363",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202301582",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202304010",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202303088",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202301311",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202302913",
+    "anomaly_score": 0.85
+  },
+  {
+    "person_id": "P202304523",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202302465",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202303741",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202302122",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202304670",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202302827",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202300208",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202303246",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202303162",
+    "anomaly_score": 0.7
+  },
+  {
+    "person_id": "P202304164",
+    "anomaly_score": 0.7
+  }
+]
